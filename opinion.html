@@ -28,7 +28,7 @@ button{font:600 20px inherit;font-family:inherit;width:100%;padding:16px;border:
 document.querySelector('form').addEventListener('submit', async function (e) {
   e.preventDefault();
   var d = new FormData(this), aviso = document.getElementById('aviso');
-  var texto = 'Mi opinión de Tiro Práctico (0.3.0)\nEquipo: ' + d.get('equipo') + '\nFluido: ' + d.get('fluidez') +
+  var texto = 'Mi opinión de Tiro Práctico (0.4.0)\nEquipo: ' + d.get('equipo') + '\nFluido: ' + d.get('fluidez') +
     '\nMira: ' + d.get('mira') + '\nBotones cómodos: ' + d.get('botones') + '\nPractica tiro: ' + d.get('practica') +
     '\nComentario: ' + (d.get('comentario').trim() || 'ninguno');
   if (navigator.share) {
