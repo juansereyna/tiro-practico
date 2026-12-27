@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 	<head>
 		<meta charset="utf-8">
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
@@ -13,7 +13,7 @@ html, body, #canvas {
 
 body {
 	color: white;
-	background-color: black;
+	background-color: #14171c;
 	overflow: hidden;
 	touch-action: none;
 }
@@ -26,199 +26,197 @@ body {
 	outline: none;
 }
 
-#status, #status-splash, #status-progress {
-	position: absolute;
-	left: 0;
-	right: 0;
-}
-
-#status, #status-splash {
-	top: 0;
-	bottom: 0;
-}
-
+/* Mismo dibujo que ui/loader.gd. Solo se animan transform y opacity: así sigue moviéndose
+   aunque el teléfono esté ocupado preparando el juego. */
 #status {
-	background-color: #14171c;
+	position: fixed;
+	inset: 0;
+	z-index: 10;
+	background: #14171c;
+	color: #f5f3ee;
+	font-family: -apple-system, 'Noto Sans', Roboto, Arial, sans-serif;
 	display: flex;
 	flex-direction: column;
-	justify-content: center;
 	align-items: center;
-	visibility: hidden;
+	justify-content: center;
+	gap: 12px;
+	text-align: center;
+	transition: opacity 0.3s;
 }
 
-#status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
+#status.listo {
+	opacity: 0;
+	pointer-events: none;
 }
 
-#status-splash.show-image--false {
-	display: none;
+#blanco {
+	position: relative;
+	width: 90px;
+	height: 114px;
 }
 
-#status-splash.fullsize--true {
+#blanco i {
+	position: absolute;
+	width: 8px;
+	height: 8px;
+	margin: -4px;
+	border-radius: 50%;
+	background: #14171c;
+	animation: tiro 1.5s infinite;
+	will-change: transform, opacity;
+}
+
+#blanco i::after {
+	content: '';
+	position: absolute;
+	inset: -3px;
+	border: 2px solid #ffc845;
+	border-radius: 50%;
+	animation: onda 1.5s infinite;
+	animation-delay: inherit;
+	will-change: transform, opacity;
+}
+
+@keyframes tiro { 0% { opacity: 0; transform: scale(2) } 6%, 70% { opacity: 1; transform: none } 80%, 100% { opacity: 0 } }
+@keyframes onda { 0% { opacity: 1; transform: scale(0.6) } 25%, 100% { opacity: 0; transform: scale(3) } }
+
+#status b {
+	font-size: 26px;
+}
+
+#status-text {
+	color: #b9bdc4;
+	font-size: 17px;
+}
+
+#barra {
+	width: 220px;
+	height: 8px;
+	border-radius: 4px;
+	background: #2a2f37;
+	overflow: hidden;
+}
+
+#barra div {
 	height: 100%;
-	width: 100%;
-	object-fit: contain;
-}
-
-#status-splash.use-filter--false {
-	image-rendering: pixelated;
-}
-
-#status-progress, #status-notice {
-	display: none;
-}
-
-#status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
+	border-radius: 4px;
+	background: #ffc845;
+	transform: translateX(-100%);
+	transition: transform 0.2s;
 }
 
 #status-notice {
-	background-color: #5b3943;
-	border-radius: 0.5rem;
-	border: 1px solid #9b3943;
-	color: #e0e0e0;
-	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
-	line-height: 1.3;
-	margin: 0 2rem;
-	overflow: hidden;
-	padding: 1rem;
-	text-align: center;
-	z-index: 1;
+	display: none;
+	max-width: 480px;
+	padding: 0 24px;
+	font-size: 18px;
+	line-height: 1.4;
+}
+
+#status-notice button {
+	display: block;
+	margin: 16px auto 0;
+	min-height: 48px;
+	padding: 0 28px;
+	border: 0;
+	border-radius: 10px;
+	background: #d8322b;
+	color: #fff;
+	font: inherit;
+	font-weight: 600;
+}
+
+#status.fallo #barra, #status.fallo #status-text {
+	display: none;
+}
+
+#status.fallo #status-notice {
+	display: block;
+}
+
+#status.fallo i, #status.fallo i::after {
+	animation: none;
+	opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#blanco i, #blanco i::after {
+		animation: none;
+	}
+	#blanco i::after {
+		opacity: 0;
+	}
 }
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Tiro Práctico"><meta name="apple-mobile-web-app-status-bar-style" content="black"><style>#girar{display:none;position:fixed;inset:0;z-index:99;background:#14171c;color:#fff;font:600 24px -apple-system,sans-serif;align-items:center;justify-content:center;text-align:center;padding:24px}@media (orientation:portrait) and (pointer:coarse){#girar{display:flex}}body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overscroll-behavior:none}</style><script>addEventListener('DOMContentLoaded',function(){var d=document.createElement('div');d.id='girar';d.textContent='Gira el teléfono para jugar';document.body.appendChild(d)})</script>
-	<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest">
 <meta name="robots" content="noindex">
 <script>window.TIRO_OPINION=true</script>
-</head>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})</script>
+	</head>
 	<body>
 		<canvas id="canvas">
-			Your browser does not support the canvas tag.
+			Tu navegador no puede mostrar el juego.
 		</canvas>
 
 		<noscript>
-			Your browser does not support JavaScript.
+			El juego necesita JavaScript activado.
 		</noscript>
 
-		<div id="status">
-			<img id="status-splash" class="show-image--false fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
-			<div id="status-notice"></div>
+		<div id="status" role="status">
+			<div id="blanco" aria-hidden="true">
+				<svg viewBox="0 0 45 57"><polygon fill="#c08f4e" points="15,0 30,0 45,19 45,38 30,57 15,57 0,38 0,19"/><polygon fill="#d9ab69" points="15,0 30,0 37.5,19 37.5,31 29.5,45 15.5,45 7.5,31 7.5,19"/><polygon fill="#f3d9a6" points="19.5,2.5 25.5,2.5 30,18 30,28 25.5,35 19.5,35 15,28 15,18"/></svg>
+				<i style="left:41px;top:39px"></i>
+				<i style="left:51px;top:49px;animation-delay:.3s"></i>
+				<i style="left:43px;top:29px;animation-delay:.6s"></i>
+			</div>
+			<b>Tiro Práctico</b>
+			<div id="barra"><div></div></div>
+			<div id="status-text">Cargando</div>
+			<div id="status-notice"><span></span><button type="button" onclick="location.reload()">Reintentar</button></div>
 		</div>
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":235604,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":246452,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
 (function () {
-	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
-	const statusNotice = document.getElementById('status-notice');
+	const status = document.getElementById('status');
+	const text = document.getElementById('status-text');
+	const bar = document.querySelector('#barra div');
 
-	let initializing = true;
-	let statusMode = '';
-
-	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
-			return;
-		}
-		if (mode === 'hidden') {
-			statusOverlay.remove();
-			initializing = false;
-			return;
-		}
-		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
-	}
-
-	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
-		}
-		const lines = text.split('\n');
-		lines.forEach((line) => {
-			statusNotice.appendChild(document.createTextNode(line));
-			statusNotice.appendChild(document.createElement('br'));
-		});
-	}
-
-	function displayFailureNotice(err) {
+	function fail(message, err) {
 		console.error(err);
-		if (err instanceof Error) {
-			setStatusNotice(err.message);
-		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
-		}
-		setStatusMode('notice');
-		initializing = false;
+		document.querySelector('#status-notice span').textContent = message;
+		status.classList.add('fallo');
 	}
 
-	const missing = Engine.getMissingFeatures({
-		threads: GODOT_THREADS_ENABLED,
-	});
+	// La llama el juego (main.gd) cuando ya dibujó su primera pantalla.
+	window.tiroListo = function () {
+		status.classList.add('listo');
+		setTimeout(() => status.remove(), 350);
+	};
 
+	const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
 	if (missing.length !== 0) {
-		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
-			let serviceWorkerRegistrationPromise;
-			try {
-				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
-			} catch (err) {
-				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
-			}
-			// There's a chance that installing the service worker would fix the issue
-			Promise.race([
-				serviceWorkerRegistrationPromise.then((registration) => {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
-					return registration;
-				}).then(() => engine.installServiceWorker()),
-				// For some reason, `getRegistration()` can stall
-				new Promise((resolve) => {
-					setTimeout(() => resolve(), 2000);
-				}),
-			]).then(() => {
-				// Reload if there was no error.
-				window.location.reload();
-			}).catch((err) => {
-				console.error('Error while registering service worker:', err);
-			});
-		} else {
-			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
-		}
-	} else {
-		setStatusMode('progress');
-		engine.startGame({
-			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					statusProgress.value = current;
-					statusProgress.max = total;
-				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
-				}
-			},
-		}).then(() => {
-			setStatusMode('hidden');
-		}, displayFailureNotice);
+		fail('Este navegador no puede abrir el juego. Actualízalo o prueba con otro.', missing.join('\n'));
+		return;
 	}
+	engine.startGame({
+		onProgress(current, total) {
+			if (current > 0 && total > 0) {
+				const part = Math.min(current / total, 1);
+				bar.style.transform = `translateX(${(part - 1) * 100}%)`;
+				text.textContent = part < 1 ? `Cargando ${Math.floor(part * 100)} %` : 'Preparando el juego';
+			}
+		},
+	}).catch((err) => fail('No se pudo cargar el juego. Revisa tu conexión y vuelve a intentarlo.', err));
 }());
 		</script>
-	<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){})</script>
-</body>
+	</body>
 </html>
 

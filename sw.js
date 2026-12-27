@@ -1,7 +1,7 @@
 // Guarda el juego completo en el dispositivo para jugar sin internet.
-const CACHE = 'tiro-practico-698eb06815a9';
+const CACHE = 'tiro-practico-c4546d01f24b';
 const BASE = new URL('./', self.location).pathname;
-const FILES = ["icon-192.png", "icon-512.png", "index.apple-touch-icon.png", "index.audio.position.worklet.js", "index.audio.worklet.js", "", "index.icon.png", "index.js", "index.pck", "index.png", "index.wasm", "manifest.webmanifest", "opinion.html"].map((f) => BASE + f);
+const FILES = ["", "icon-192.png", "icon-512.png", "index.apple-touch-icon.png", "index.audio.position.worklet.js", "index.audio.worklet.js", "index.icon.png", "index.js", "index.pck", "index.png", "index.wasm", "manifest.webmanifest", "opinion.html"].map((f) => BASE + f);
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE)
