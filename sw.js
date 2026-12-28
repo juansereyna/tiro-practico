@@ -1,5 +1,5 @@
 // Guarda el juego completo en el dispositivo para jugar sin internet.
-const CACHE = 'tiro-practico-c4546d01f24b';
+const CACHE = 'tiro-practico-76f4106d4887';
 const BASE = new URL('./', self.location).pathname;
 const FILES = ["", "icon-192.png", "icon-512.png", "index.apple-touch-icon.png", "index.audio.position.worklet.js", "index.audio.worklet.js", "index.icon.png", "index.js", "index.pck", "index.png", "index.wasm", "manifest.webmanifest", "opinion.html"].map((f) => BASE + f);
 

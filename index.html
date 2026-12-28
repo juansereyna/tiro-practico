@@ -180,7 +180,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":246452,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":275260,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
@@ -200,6 +200,19 @@ const engine = new Engine(GODOT_CONFIG);
 		status.classList.add('listo');
 		setTimeout(() => status.remove(), 350);
 	};
+
+	// La llama ui/share.gd. En teléfonos abre la hoja de compartir; si no hay, copia el enlace.
+	window.tiroCompartir = function (message, url, done) {
+		const show = () => { prompt('Copia este enlace y envíalo', url); done('shown'); };
+		const copy = () => (navigator.clipboard ? navigator.clipboard.writeText(message + ' ' + url).then(() => done('copied'), show) : show());
+		if (!navigator.share || !matchMedia('(pointer: coarse)').matches) {
+			copy();
+			return;
+		}
+		navigator.share({ text: message + ' ' + url }).then(() => done('shared'), (e) => (e.name === 'AbortError' ? done('cancel') : copy()));
+	};
+	// Tocar un reto con el juego ya abierto solo cambia el #: hay que volver a cargar para verlo.
+	addEventListener('hashchange', () => location.hash.startsWith('#r=') && location.reload());
 
 	const missing = Engine.getMissingFeatures({ threads: GODOT_THREADS_ENABLED });
 	if (missing.length !== 0) {
